@@ -11,8 +11,8 @@ const app = (
   </StrictMode>
 );
 const isAdminRoute =
-  window.location.pathname.startsWith("/admin") ||
-  window.location.hash.startsWith("#/admin");
+  window.location.pathname.startsWith("/admin2026") ||
+  window.location.hash.startsWith("#/admin2026");
 
 if (isAdminRoute) {
   root.replaceChildren();

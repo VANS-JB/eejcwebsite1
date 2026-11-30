@@ -53,7 +53,7 @@ function metadataFor(pathname: string, sermons: Sermon[]) {
 }
 
 export function renderPage(template: string, pathname: string, sermons: Sermon[]) {
-  const markup = pathname.startsWith("/admin")
+  const markup = pathname.startsWith("/admin2026")
     ? ""
     : renderToString(React.createElement(App, { pathname, sermons }));
   const metadata = metadataFor(pathname, sermons);

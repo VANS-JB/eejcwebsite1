@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, MapPin, Phone, Heart } from "lucide-react";
+import { Menu, X, MapPin, Phone, Heart, LogIn } from "lucide-react";
 import { navItems, church } from "@/data/site";
 import { Logo } from "@/components/Logo";
 import { Icon } from "@/components/icons";
@@ -87,6 +87,12 @@ export function Navbar() {
                 </a>
               ))}
             </div>
+            <a
+              href="/admin2026"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold transition hover:bg-white/20"
+            >
+              <LogIn className="h-3.5 w-3.5 text-gold-400" /> Connexion
+            </a>
           </div>
         </div>
       </div>
