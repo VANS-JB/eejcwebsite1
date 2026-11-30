@@ -166,12 +166,6 @@ export function Footer() {
             Fait avec <Heart className="h-3 w-3 fill-current text-accent-500" /> pour la gloire de Dieu
           </p>
           <p className="hidden italic sm:block">« {church.tagline} »</p>
-          <a
-            href="/admin"
-            className="italic opacity-50 transition-opacity hover:opacity-100"
-          >
-            Espace d’administration
-          </a>
         </div>
       </div>
     </footer>

@@ -31,8 +31,8 @@ export type Sermon = {
 export default function App({ pathname, sermons = [] }: AppProps) {
   const currentPath = pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/");
   const isAdminRoute =
-    currentPath.startsWith("/admin") ||
-    (typeof window !== "undefined" && window.location.hash.startsWith("#/admin"));
+    currentPath.startsWith("/admin2026") ||
+    (typeof window !== "undefined" && window.location.hash.startsWith("#/admin2026"));
 
   if (isAdminRoute) {
     return (
