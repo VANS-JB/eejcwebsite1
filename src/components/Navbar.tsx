@@ -51,7 +51,14 @@ export function Navbar() {
     <>
       {/* Barre utilitaire */}
       <div className="bg-brand-700 text-white">
-        <div className="container-x flex h-10 items-center justify-between text-xs">
+        <div className="container-x flex h-10 items-center justify-between gap-2 text-xs">
+          <a
+            href={`tel:${church.contact.phone.replace(/\s/g, "")}`}
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors hover:text-gold-400 md:hidden"
+          >
+            <Phone className="h-3.5 w-3.5 text-gold-400" />
+            {church.contact.phone}
+          </a>
           <div className="hidden items-center gap-5 md:flex">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-gold-400" />
@@ -65,7 +72,7 @@ export function Navbar() {
               {church.contact.phone}
             </a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-4">
             <span className="hidden items-center gap-2 sm:inline-flex">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-accent-500 live-dot" />
@@ -73,7 +80,7 @@ export function Navbar() {
               </span>
               Culte en direct chaque dimanche
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {(["facebook", "youtube", "tiktok"] as const).map((s) => (
                 <a
                   key={s}
@@ -89,7 +96,7 @@ export function Navbar() {
             </div>
             <a
               href="/admin2026"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold transition hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 font-semibold transition hover:bg-white/20"
             >
               <LogIn className="h-3.5 w-3.5 text-gold-400" /> Connexion
             </a>
@@ -159,10 +166,10 @@ export function Navbar() {
         inert={!open}
         className={cn(
           "overflow-hidden bg-white shadow-lg transition-[max-height] duration-300 ease-in-out lg:hidden",
-          open ? "max-h-[34rem]" : "max-h-0"
+          open ? "max-h-[calc(100dvh-5rem)] overflow-y-auto" : "max-h-0"
         )}
       >
-        <ul className="container-x flex flex-col py-3">
+        <ul className="container-x flex flex-col py-3 pb-5">
           {navItems.map((item) => (
             <li key={item.href}>
               <a
@@ -180,9 +187,16 @@ export function Navbar() {
               </a>
             </li>
           ))}
-          <li className="px-1 pt-2">
+          <li className="px-1 pt-2 flex flex-col gap-2.5">
             <a href="/#don" onClick={() => setOpen(false)} className={cn(btnAccent, "w-full")}>
               <Heart className="h-4 w-4" /> Nous soutenir
+            </a>
+            <a
+              href="/admin2026"
+              onClick={() => setOpen(false)}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line px-6 py-2.5 text-sm font-semibold text-ink transition hover:bg-cream"
+            >
+              <LogIn className="h-4 w-4 text-brand-600" /> Connexion
             </a>
           </li>
         </ul>

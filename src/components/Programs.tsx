@@ -16,7 +16,7 @@ const tagStyle: Record<string, string> = {
 export function Programs() {
   const { announcements } = useAnnouncements();
   return (
-    <section id="programmes" className="bg-cream py-20 sm:py-28">
+    <section id="programmes" className="cv-section bg-cream py-14 sm:py-24">
       <div className="container-x">
         <SectionHeading
           kicker="Vie de l'Église"
@@ -24,11 +24,11 @@ export function Programs() {
           intro="Retrouvez le calendrier hebdomadaire des activités et restez informé des actualités, événements et rassemblements à venir."
         />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-5">
+        <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-5">
           {/* Programme hebdomadaire */}
           <Reveal className="lg:col-span-2">
             <div className="h-full overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
-              <div className="bg-brand-600 px-6 py-6 text-white">
+              <div className="bg-brand-600 px-5 py-5 text-white sm:px-6 sm:py-6">
                 <h3 className="text-xl font-bold">Programme hebdomadaire</h3>
                 <p className="mt-1 text-sm text-brand-100">
                   Les rendez-vous spirituels de la semaine
@@ -36,23 +36,23 @@ export function Programs() {
               </div>
               <ul className="divide-y divide-line">
                 {schedule.map((s) => (
-                  <li key={s.day} className="flex items-center gap-4 px-6 py-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                  <li key={s.day} className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 sm:h-11 sm:w-11">
                       <Icon name={s.icon} className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[0.7rem] font-bold uppercase tracking-wider text-brand-500">
                         {s.day}
                       </div>
-                      <div className="truncate text-sm font-semibold text-ink">{s.title}</div>
+                      <div className="text-sm font-semibold text-ink sm:truncate">{s.title}</div>
                     </div>
-                    <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-ink">
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-cream px-2.5 py-1 text-xs font-semibold text-ink sm:px-3">
                       {s.time}
                     </span>
                   </li>
                 ))}
               </ul>
-              <div className="flex items-center gap-2 bg-brand-50 px-6 py-4 text-sm text-brand-700">
+              <div className="flex items-center gap-2 bg-brand-50 px-5 py-4 text-sm text-brand-700 sm:px-6">
                 <MapPin className="h-4 w-4 shrink-0" />
                 Temple central · {church.contact.addressShort}
               </div>

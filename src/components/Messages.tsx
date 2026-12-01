@@ -6,7 +6,7 @@ import { btnOutlineDark } from "@/components/ui";
 
 export function Messages() {
   return (
-    <section id="messages" className="bg-white py-20 sm:py-28">
+    <section id="messages" className="cv-section bg-white py-14 sm:py-24">
       <div className="container-x">
         <SectionHeading
           kicker="Parole de vie"
@@ -14,16 +14,19 @@ export function Messages() {
           intro="Des enseignements clairs, profonds et bibliques pour nourrir votre foi, éclairer votre marche et fortifier votre espérance."
         />
 
-        <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:mt-14 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
           {messages.map((m, idx) => (
             <Reveal key={m.title} delay={(idx % 3) * 100}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-900/10">
                 <div className="relative overflow-hidden">
                   <img
                     src={m.image}
+                    width={800}
+                    height={600}
                     alt={m.title}
                     className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-700 backdrop-blur-sm">
                     {m.scripture}

@@ -1,6 +1,7 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
 import App, { type Sermon } from "./App";
+import { slides } from "./data/site";
 
 const pages: Record<string, { title: string; description: string }> = {
   "/": {
@@ -63,10 +64,14 @@ export function renderPage(template: string, pathname: string, sermons: Sermon[]
   const robots = "noindex" in metadata && metadata.noindex
     ? '<meta name="robots" content="noindex, follow" />'
     : '<meta name="robots" content="index, follow" />';
+  const cleanPath = pathname.replace(/\/$/, "") || "/";
+  const heroPreload = cleanPath === "/"
+    ? `<link rel="preload" as="image" fetchpriority="high" imagesizes="100vw" imagesrcset="${escapeHtml(slides[0].imageSrcSet)}" />\n    `
+    : "";
   const state = JSON.stringify({ pathname, sermons }).replace(/</g, "\\u003c");
   return template
     .replace("<div id=\"root\"></div>", `<div id="root">${markup}</div>`)
-    .replace("<script type=\"module\"", `<script>window.__EEJC_SSR__=${state}</script>\n    <script type="module"`)
+    .replace("<script type=\"module\"", `${heroPreload}<script>window.__EEJC_SSR__=${state}</script>\n    <script type="module"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${encodedTitle}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${encodedDescription}" />`)
     .replace(/<link\s+rel="canonical"[\s\S]*?\/>/, `<link rel="canonical" href="${canonical}" />`)

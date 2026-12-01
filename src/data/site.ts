@@ -8,12 +8,12 @@
    site à jour (aucune connaissance technique avancée requise).
    ============================================================ */
 
-/** Construit une URL d'image Pexels à la taille souhaitée. */
+/** Construit une URL d'image Pexels optimisée (WebP) à la taille souhaitée. */
 export const img = (id: number, w: number, h: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}&fm=webp`;
 
 export const imgSrcSet = (id: number, width: number, height: number) =>
-  [480, 768, 1280, 1920]
+  [480, 640, 800, 1280, 1920]
     .map((size) => `${img(id, size, Math.round((size * height) / width))} ${size}w`)
     .join(", ");
 
