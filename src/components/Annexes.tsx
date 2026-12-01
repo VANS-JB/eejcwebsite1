@@ -97,7 +97,7 @@ export function Annexes() {
   };
 
   return (
-    <section id="annexes" className="bg-white py-20 sm:py-28">
+    <section id="annexes" className="cv-section bg-white py-14 sm:py-24">
       <div className="container-x">
         <SectionHeading
           kicker="Nos annexes"
@@ -176,26 +176,28 @@ export function Annexes() {
                     </span>
                   </div>
 
-                  <a
-                    href={directions(a)}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-all hover:gap-2.5"
-                  >
-                    <Navigation className="h-4 w-4" /> Itinéraire
-                  </a>
-                  {a.googleProfileUrl && (
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
                     <a
-                      href={a.googleProfileUrl}
+                      href={directions(a)}
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="ml-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 transition-all hover:gap-2.5"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-all hover:gap-2.5"
                     >
-                      <ExternalLink className="h-4 w-4" /> Profil Google
+                      <Navigation className="h-4 w-4" /> Itinéraire
                     </a>
-                  )}
+                    {a.googleProfileUrl && (
+                      <a
+                        href={a.googleProfileUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 transition-all hover:gap-2.5"
+                      >
+                        <ExternalLink className="h-4 w-4" /> Profil Google
+                      </a>
+                    )}
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -204,7 +206,7 @@ export function Annexes() {
           {/* Carte */}
           <Reveal className="order-1 lg:order-2">
             <div className="relative isolate overflow-hidden rounded-3xl border border-line shadow-lg">
-              <div ref={mapEl} className="h-[420px] w-full sm:h-[560px]" />
+              <div ref={mapEl} className="h-[300px] w-full sm:h-[420px] lg:h-[560px]" />
             </div>
           </Reveal>
         </div>

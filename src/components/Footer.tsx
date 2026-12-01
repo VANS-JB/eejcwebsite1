@@ -38,8 +38,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-brand-900 text-brand-100">
-      <div className="container-x py-16">
+    <footer className="cv-section bg-brand-900 text-brand-100">
+      <div className="container-x py-12 sm:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* À propos */}
           <div className="lg:col-span-4">

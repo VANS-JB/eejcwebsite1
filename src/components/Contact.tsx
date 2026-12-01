@@ -114,7 +114,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-cream py-20 sm:py-28">
+    <section id="contact" className="cv-section bg-cream py-14 sm:py-24">
       <div className="container-x">
         <SectionHeading
           kicker="Contact"
@@ -122,7 +122,7 @@ export function Contact() {
           intro="Une question, un sujet de prière ou l’envie de nous rejoindre ? Écrivez-nous : notre équipe vous répondra avec joie."
         />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-5">
+        <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-5">
           {/* Coordonnées */}
           <Reveal className="lg:col-span-2">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -149,7 +149,7 @@ export function Contact() {
                     className="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm"
                   >
                     {it.href ? (
-                      <a href={it.href} className="flex items-start gap-3">
+                      <a href={it.href} className="flex w-full items-start gap-3">
                         {content}
                       </a>
                     ) : (
@@ -290,7 +290,7 @@ export function Contact() {
         </div>
 
         {/* FAQ */}
-        <Reveal className="mx-auto mt-20 max-w-3xl">
+        <Reveal className="mx-auto mt-14 max-w-3xl sm:mt-20">
           <h3 className="text-center text-2xl font-bold text-ink sm:text-3xl">
             Questions fréquentes
           </h3>
@@ -299,7 +299,7 @@ export function Contact() {
               <div key={f.q}>
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
                   aria-expanded={openFaq === idx}
                 >
                   <span className="font-semibold text-ink">{f.q}</span>
@@ -317,7 +317,7 @@ export function Contact() {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm leading-relaxed text-body">{f.a}</p>
+                    <p className="px-4 pb-4 text-sm leading-relaxed text-body sm:px-6 sm:pb-5">{f.a}</p>
                   </div>
                 </div>
               </div>

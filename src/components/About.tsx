@@ -1,5 +1,5 @@
 import { Quote, ArrowRight, Check } from "lucide-react";
-import { about, values, church, img } from "@/data/site";
+import { about, values, church, img, imgSrcSet } from "@/data/site";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/icons";
@@ -15,7 +15,7 @@ export function About() {
   return (
     <section id="apropos">
       {/* Présentation + histoire */}
-      <div className="bg-white py-20 sm:py-28">
+      <div className="bg-white py-14 sm:py-24">
         <div className="container-x">
           <SectionHeading
             kicker="Qui sommes-nous"
@@ -23,20 +23,25 @@ export function About() {
             intro={about.intro}
           />
 
-          <div className="mt-16 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-10 grid items-center gap-10 sm:mt-16 lg:grid-cols-2 lg:gap-16">
             {/* Visuels */}
             <Reveal className="relative">
               <div className="relative overflow-hidden rounded-[2rem] shadow-xl shadow-brand-900/15">
                 <img
                   src={img(7520079, 900, 1040)}
+                  srcSet={imgSrcSet(7520079, 900, 1040)}
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  width={900}
+                  height={1040}
                   alt="Assemblée en louange dans l'église"
                   className="aspect-[4/5] w-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-brand-900/10" />
               </div>
-              <div className="absolute -left-4 -top-4 rounded-2xl bg-brand-500 px-5 py-4 text-white shadow-lg">
-                <div className="font-display text-3xl font-extrabold leading-none">2000</div>
+              <div className="absolute left-3 top-3 rounded-2xl bg-brand-500 px-4 py-3 text-white shadow-lg sm:-left-4 sm:-top-4 sm:px-5 sm:py-4">
+                <div className="font-display text-2xl font-extrabold leading-none sm:text-3xl">2000</div>
                 <div className="mt-1 text-[0.65rem] font-semibold uppercase tracking-wider text-brand-100">
                   Année de fondation
                 </div>
@@ -66,11 +71,11 @@ export function About() {
       </div>
 
       {/* Vision, mission & valeurs */}
-      <div className="bg-cream py-20 sm:py-24">
+      <div className="cv-section bg-cream py-14 sm:py-24">
         <div className="container-x">
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal>
-              <article className="h-full rounded-3xl border border-line bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
+              <article className="h-full rounded-3xl border border-line bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-white">
                   <Icon name="sun" className="h-6 w-6" />
                 </div>
@@ -79,7 +84,7 @@ export function About() {
               </article>
             </Reveal>
             <Reveal delay={120}>
-              <article className="h-full rounded-3xl border border-line bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
+              <article className="h-full rounded-3xl border border-line bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500 text-white">
                   <Icon name="flame" className="h-6 w-6" />
                 </div>
@@ -115,21 +120,26 @@ export function About() {
       </div>
 
       {/* Mot de l'Apôtre */}
-      <div className="bg-white py-20 sm:py-28">
+      <div className="cv-section bg-white py-14 sm:py-24">
         <div className="container-x">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-5">
+            <Reveal className="pb-6 lg:col-span-5 lg:pb-0">
               <div className="relative mx-auto max-w-sm">
                 <div className="overflow-hidden rounded-[2rem] shadow-xl shadow-brand-900/20">
                   <img
                     src={church.apostle.photo}
+                    srcSet={imgSrcSet(6275777, 900, 1100)}
+                    sizes="(max-width: 640px) 90vw, 384px"
+                    width={900}
+                    height={1100}
                     alt={church.apostle.name}
                     className="aspect-[4/5] w-full object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
-                <div className="absolute -bottom-5 left-1/2 w-[85%] -translate-x-1/2 rounded-2xl bg-brand-700 px-6 py-4 text-center text-white shadow-lg">
-                  <div className="font-display text-lg font-bold">{church.apostle.name}</div>
+                <div className="absolute -bottom-5 left-1/2 w-[85%] -translate-x-1/2 rounded-2xl bg-brand-700 px-5 py-3.5 text-center text-white shadow-lg sm:px-6 sm:py-4">
+                  <div className="font-display text-base font-bold sm:text-lg">{church.apostle.name}</div>
                   <div className="text-xs font-medium text-brand-100">{church.apostle.role}</div>
                 </div>
               </div>
@@ -139,8 +149,8 @@ export function About() {
                 <span className="h-px w-6 bg-accent-500" />
                 {about.apostleMessageTitle}
               </span>
-              <Quote className="mt-4 h-10 w-10 text-gold-400" />
-              <blockquote className="mt-2 font-display text-2xl font-medium leading-snug text-ink sm:text-[1.7rem]">
+              <Quote className="mt-4 h-9 w-9 text-gold-400 sm:h-10 sm:w-10" />
+              <blockquote className="mt-2 font-display text-xl font-medium leading-snug text-ink sm:text-[1.7rem]">
                 « {about.apostleMessage} »
               </blockquote>
               <div className="mt-6 flex items-center gap-4">

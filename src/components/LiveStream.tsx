@@ -7,7 +7,7 @@ import { btnAccent } from "@/components/ui";
 
 export function LiveStream() {
   return (
-    <section id="direct" className="relative overflow-hidden bg-brand-800 py-20 text-white sm:py-28">
+    <section id="direct" className="cv-section relative overflow-hidden bg-brand-800 py-14 text-white sm:py-24">
       {/* Motif décoratif (croix) — pas de dégradé */}
       <div
         aria-hidden="true"
@@ -63,7 +63,7 @@ export function LiveStream() {
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex h-full flex-col rounded-2xl bg-white p-7 text-ink shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                className="group flex h-full flex-col rounded-2xl bg-white p-5 text-ink shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span

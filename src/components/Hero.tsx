@@ -41,68 +41,62 @@ export function Hero() {
     return () => clearInterval(t);
   }, [paused, reducedMotion, next]);
 
+  const currentSlide = slides[i];
+
   return (
     <section
       id="accueil"
-      className="relative h-[88vh] min-h-[600px] w-full overflow-hidden bg-brand-800"
+      className="relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden bg-brand-800 lg:h-[88vh] lg:min-h-[620px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       aria-label="Présentation de l'église"
     >
-      {/* Slides */}
-      {slides.map((s, idx) => (
-        <div
-          key={idx}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-[1200ms] ease-in-out",
-            idx === i ? "opacity-100" : "opacity-0"
-          )}
-          aria-hidden={idx !== i}
-        >
-          <img
-            src={loadedSlides.has(idx) ? s.image : undefined}
-            srcSet={loadedSlides.has(idx) ? s.imageSrcSet : undefined}
-            sizes="100vw"
-            alt=""
-            fetchPriority={idx === 0 ? "high" : "low"}
-            decoding="async"
+      {/* Slides (seule la diapo active / chargée est rendue dans le DOM initial) */}
+      {slides.map((s, idx) =>
+        loadedSlides.has(idx) ? (
+          <div
+            key={idx}
             className={cn(
-              "h-full w-full object-cover transition-transform duration-[7000ms] ease-out",
-              idx === i ? "scale-110" : "scale-100"
+              "absolute inset-0 transition-opacity duration-700 ease-in-out",
+              idx === i ? "opacity-100" : "pointer-events-none opacity-0"
             )}
-          />
-        </div>
-      ))}
+            aria-hidden={idx !== i}
+          >
+            <img
+              src={s.image}
+              srcSet={s.imageSrcSet}
+              sizes="100vw"
+              alt=""
+              fetchPriority={idx === 0 ? "high" : "low"}
+              decoding={idx === 0 ? "sync" : "async"}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ) : null
+      )}
 
-      {/* Voile sombre solide (pas de dégradé) */}
+      {/* Voile sombre solide */}
       <div className="absolute inset-0 bg-black/55" />
 
       {/* Contenu */}
-      <div className="relative z-10 flex h-full flex-col">
-        <div className="container-x flex flex-1 items-center">
-          <div className="max-w-2xl py-16">
-            {slides.map((s, idx) => (
-              <div
-                key={idx}
-                className={cn(idx === i ? "block" : "hidden")}
-              >
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 ring-1 ring-white/20 backdrop-blur-sm">
-                  {s.kicker}
-                </span>
-                <h1 className="mt-5 text-balance font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl md:text-6xl">
-                  {s.title}
-                </h1>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-                  {s.text}
-                </p>
-              </div>
-            ))}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#apropos" className={btnPrimary}>
+      <div className="relative z-10 flex flex-1 flex-col justify-between">
+        <div className="container-x flex flex-1 items-center sm:px-14 lg:px-16">
+          <div className="max-w-2xl py-10 sm:py-16">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold-400 ring-1 ring-white/20 sm:px-4 sm:text-xs sm:tracking-[0.2em]">
+              {currentSlide.kicker}
+            </span>
+            <h1 className="mt-4 text-balance font-display text-3xl font-extrabold leading-[1.08] text-white sm:mt-5 sm:text-5xl md:text-6xl">
+              {currentSlide.title}
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:mt-5 sm:text-lg">
+              {currentSlide.text}
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
+              <a href="#apropos" className={cn(btnPrimary, "w-full sm:w-auto")}>
                 Découvrir l'église <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#direct" className={btnOutlineLight}>
+              <a href="#direct" className={cn(btnOutlineLight, "w-full sm:w-auto")}>
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent-500 live-dot" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-500" />
@@ -113,15 +107,63 @@ export function Hero() {
           </div>
         </div>
 
+        {/* Contrôles compacts mobile + points/pause */}
+        <div className="container-x mb-4 flex items-center justify-between sm:hidden">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={prev}
+              aria-label="Diapositive précédente"
+              className="rounded-full bg-black/45 p-2 text-white ring-1 ring-white/25 transition hover:bg-black/65"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              onClick={next}
+              aria-label="Diapositive suivante"
+              className="rounded-full bg-black/45 p-2 text-white ring-1 ring-white/25 transition hover:bg-black/65"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            {slides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => showSlide(idx)}
+                aria-label={`Aller à la diapositive ${idx + 1}`}
+                className={cn(
+                  "h-2 rounded-full transition-all duration-300",
+                  idx === i ? "w-6 bg-white" : "w-2 bg-white/45"
+                )}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setPaused((value) => !value)}
+            aria-label={paused ? "Reprendre le carrousel" : "Mettre le carrousel en pause"}
+            className="rounded-full bg-black/45 p-2 text-white ring-1 ring-white/25 transition hover:bg-black/65"
+          >
+            {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+          </button>
+        </div>
+
         {/* Bandeau statistiques */}
-        <div className="border-t border-white/15 bg-black/30 backdrop-blur-sm">
-          <div className="container-x grid grid-cols-2 divide-x divide-white/10 sm:grid-cols-4">
+        <div className="border-t border-white/15 bg-black/45">
+          <div className="container-x grid grid-cols-2 sm:grid-cols-4 sm:divide-x sm:divide-white/10">
             {heroStats.map((st, idx) => (
-              <div key={idx} className="px-4 py-5 text-center">
-                <div className="font-display text-3xl font-extrabold text-white sm:text-4xl">
+              <div
+                key={idx}
+                className={cn(
+                  "px-3 py-4 text-center sm:px-4 sm:py-5",
+                  idx % 2 === 1 && "border-l border-white/10 sm:border-l-0",
+                  idx >= 2 && "border-t border-white/10 sm:border-t-0"
+                )}
+              >
+                <div className="font-display text-2xl font-extrabold text-white sm:text-4xl">
                   <Counter value={st.value} suffix={st.suffix} />
                 </div>
-                <div className="mt-1 text-[0.7rem] font-medium uppercase tracking-wider text-white/70">
+                <div className="mt-1 text-[0.65rem] font-medium uppercase tracking-wider text-white/75 sm:text-[0.7rem]">
                   {st.label}
                 </div>
               </div>
@@ -130,23 +172,23 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Flèches */}
+      {/* Flèches latérales (tablette & bureau uniquement — pas de superposition sur mobile) */}
       <button
         onClick={prev}
         aria-label="Diapositive précédente"
-        className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/30 sm:left-5"
+        className="absolute left-4 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-black/40 p-2.5 text-white ring-1 ring-white/25 transition hover:bg-black/60 sm:block lg:left-5"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
       <button
         onClick={next}
         aria-label="Diapositive suivante"
-        className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/30 sm:right-5"
+        className="absolute right-4 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-black/40 p-2.5 text-white ring-1 ring-white/25 transition hover:bg-black/60 sm:block lg:right-5"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Points */}
+      {/* Points (tablette & bureau) */}
       <div className="absolute bottom-28 left-1/2 z-20 hidden -translate-x-1/2 gap-2 sm:flex">
         {slides.map((_, idx) => (
           <button

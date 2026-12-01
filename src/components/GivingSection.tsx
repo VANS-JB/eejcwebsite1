@@ -4,7 +4,7 @@ import { btnGold, btnOutlineLight } from "@/components/ui";
 
 export function GivingSection() {
   return (
-    <section id="don" className="relative overflow-hidden bg-brand-700 py-20 text-white sm:py-24">
+    <section id="don" className="cv-section relative overflow-hidden bg-brand-700 py-14 text-white sm:py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
